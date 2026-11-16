@@ -33,7 +33,7 @@ jobs:
         run: |
           brew install wabt
           # thermo dev build calls "<compiler> <in.wat> <out.wasm>"; wabt takes -o.
-          printf '#!/bin/sh\nexec wat2wasm --enable-all "$1" -o "$2"\n' > "$RUNNER_TEMP/wat2wasm-shim"
+          printf '#!/bin/sh\nexec wat2wasm "$1" -o "$2"\n' > "$RUNNER_TEMP/wat2wasm-shim"
           chmod +x "$RUNNER_TEMP/wat2wasm-shim"
           echo "THERMO_WAT2WASM=$RUNNER_TEMP/wat2wasm-shim" >> "$GITHUB_ENV"
           echo "THERMO=$GITHUB_WORKSPACE/thermo/.build/release/thermo" >> "$GITHUB_ENV"

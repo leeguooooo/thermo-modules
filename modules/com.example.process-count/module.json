@@ -15,5 +15,5 @@
   "name" : "Process count",
   "summary" : "Example module: counts running processes through processes.read.",
   "symbol" : "cpu",
-  "version" : "1.0.0"
+  "version" : "1.0.1"
 }
