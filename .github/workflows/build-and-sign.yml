@@ -15,11 +15,16 @@ on:
     branches: [main]
 permissions:
   contents: write
+# Runners: the self-hosted `build` Mac by default; set the repository variable USE_HOSTED_RUNNERS=true
+# to go back to GitHub-hosted runners.
 jobs:
   modules:
-    runs-on: macos-26
+    # Self-hosted `build` Mac unless USE_HOSTED_RUNNERS == 'true'; fork PRs never run there.
+    if: vars.USE_HOSTED_RUNNERS == 'true' || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ vars.USE_HOSTED_RUNNERS == 'true' && 'macos-26' || fromJSON('["self-hosted","build"]') }}
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      # The build Mac has a single /Applications/Xcode.app.
+      DEVELOPER_DIR: ${{ vars.USE_HOSTED_RUNNERS == 'true' && '/Applications/Xcode_26.6.app/Contents/Developer' || '/Applications/Xcode.app/Contents/Developer' }}
     steps:
       - uses: actions/checkout@v4
       - name: Check out Thermo for the packing tool
@@ -31,7 +36,7 @@ jobs:
           swift build -c release --package-path thermo --product thermo
       - name: WebAssembly text compiler
         run: |
-          brew install wabt
+          command -v wat2wasm >/dev/null || brew install wabt
           # thermo dev build calls "<compiler> <in.wat> <out.wasm>"; wabt takes -o.
           printf '#!/bin/sh\nexec wat2wasm "$1" -o "$2"\n' > "$RUNNER_TEMP/wat2wasm-shim"
           chmod +x "$RUNNER_TEMP/wat2wasm-shim"
