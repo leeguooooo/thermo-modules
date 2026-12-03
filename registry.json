@@ -7,11 +7,11 @@
       ],
       "id": "com.example.process-count",
       "name": "Process count",
-      "sha256": "cbbad9f56193128e4d6efd9a56d3ec3c536c5bfbaa222ca89e9797ed681f8f1e",
+      "sha256": "aabaf9c69df248715703317c49f31cecd8094fb115ca2effb2ab54ad31f146cb",
       "size": 3482,
       "summary": "Example module: counts running processes through processes.read.",
       "symbol": "cpu",
-      "url": "https://github.com/leeguooooo/thermo-modules/releases/download/modules-20261116093907/com.example.process-count.thermomodule",
+      "url": "https://github.com/leeguooooo/thermo-modules/releases/download/modules-20261203020424/com.example.process-count.thermomodule",
       "version": "1.0.1"
     }
   ]
